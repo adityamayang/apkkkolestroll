@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kolestrol Edukasi</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        input { margin: 10px 0; padding: 8px; width: 100%; }
+        button { background: #4CAF50; color: white; padding: 10px; border: none; cursor: pointer; width: 100%; }
+        button:hover { background: #45a049; }
+        .result { margin-top: 20px; padding: 10px; background: #e8f5e8; border: 1px solid #4CAF50; }
+        .section { margin-bottom: 30px; }
+        ul { list-style-type: disc; margin-left: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aplikasi Edukasi Kolestrol</h1>
+        <p>Selamat datang! Aplikasi ini membantu Anda memahami kolestrol, risiko, dan cara menanganinya. Bukan pengganti tes medis—konsultasikan dokter.</p>
+        
+        <div class="section">
+            <h2>Informasi Kolestrol</h2>
+            <p>Kolestrol adalah zat lemak penting, tetapi kadar tinggi bisa berbahaya. LDL adalah "jahat", HDL "baik". Kadar normal total <200 mg/dL.</p>
+        </div>
+        
+        <div class="section">
+            <h2>Kalkulator Risiko Sederhana</h2>
+            <form id="cholesterolForm">
+                <label for="total">Total Kolestrol (mg/dL):</label>
+                <input type="number" id="total" required>
+                
+                <label for="ldl">LDL (mg/dL):</label>
+                <input type="number" id="ldl" required>
+                
+                <label for="hdl">HDL (mg/dL):</label>
+                <input type="number" id="hdl" required>
+                
+                <label for="age">Usia:</label>
+                <input type="number" id="age" required>
+                
+                <button type="submit">Hitung Risiko</button>
+            </form>
+            
+            <div id="result" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="section">
+            <h2>Edukasi & Penanganan Kolestrol Tinggi</h2>
+            <h3>Apa Itu Kolestrol dan Risikonya?</h3>
+            <p>Kolestrol diproduksi hati dan dari makanan. Kelebihan LDL menyebabkan plak arteri, risiko jantung. Faktor risiko: diet buruk, kurang gerak, genetik.</p>
+            
+            <h3>Tata Cara Penanganan</h3>
+            <ol>
+                <li><strong>Konsultasi Dokter:</strong> Tes darah untuk lipid profile.</li>
+                <li><strong>Diet Sehat:</strong> Kurangi lemak jenuh, tingkatkan serat (oat, sayur). Contoh: Makan ikan 2x seminggu.</li>
+                <li><strong>Olahraga:</strong> 150 menit aerobik/minggu + latihan kekuatan.</li>
+                <li><strong>Kelola Berat Badan:</strong> Turunkan BMI jika >25.</li>
+                <li><strong>Hentikan Kebiasaan Buruk:</strong> Berhenti merokok, batasi alkohol.</li>
+                <li><strong>Obat-Obatan:</strong> Statin jika direkomendasikan dokter.</li>
+                <li><strong>Pemantauan:</strong> Ulang tes 3-6 bulan.</li>
+            </ol>
+            
+            <h3>Pencegahan & Tips Lain</h3>
+            <ul>
+                <li>Mulailah pencegahan sejak muda dengan gaya hidup sehat.</li>
+                <li>Kontrol tekanan darah dan gula darah.</li>
+                <li>Kurangi stres dengan meditasi atau hobi.</li>
+                <li>Mitos: Kolestrol tinggi selalu dari telur—tubuh produksi sendiri.</li>
+                <li>Jika ada gejala (nyeri dada), segera ke dokter.</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Tips Kesehatan</h2>
+            <ul>
+                <li>Makan sayur, buah, dan ikan.</li>
+                <li>Olahraga 30 menit sehari.</li>
+                <li>Hindari rokok dan alkohol berlebih.</li>
+                <li>Periksa darah rutin.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('cholesterolForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const total = parseFloat(document.getElementById('total').value);
+            const ldl = parseFloat(document.getElementById('ldl').value);
+            const hdl = parseFloat(document.getElementById('hdl').value);
+            const age = parseInt(document.getElementById('age').value);
+            
+            let risk = "Rendah";
+            if (total >= 240 || ldl >= 160 || hdl < 40) {
+                risk = "Tinggi";
+            } else if (age > 50 && (total > 200 || ldl > 130)) {
+                risk = "Sedang";
+            }
+            
+            document.getElementById('result').innerHTML = `<h3>Risiko Anda: ${risk}</h3><p>Konsultasikan dokter untuk penilaian akurat.</p>`;
+            document.getElementById('result').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
